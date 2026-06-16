@@ -1,0 +1,699 @@
+/* Giao diện chung và Biến màu sắc */
+:root {
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Cấu hình Light Mode mặc định */
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --success-color: #10b981;
+  --error-color: #ef4444;
+  --warning-color: #f59e0b;
+}
+
+/* Cấu hình Dark Mode */
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-gradient: linear-gradient(135deg, #818cf8 0%, #60a5fa 100%);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.18);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* Reset CSS */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-x: hidden;
+}
+
+/* Container thiết kế Mobile-First */
+.container {
+  width: 100%;
+  max-width: 480px; /* Kích thước chuẩn cho mobile dọc */
+  background-color: var(--bg-card);
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Tiêu đề & Mô tả */
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Scanner (Khu vực Quét QR) */
+.scanner-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.qr-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--bg-primary);
+  border: 2px dashed var(--border-color);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.qr-box.scanning {
+  border-style: solid;
+  border-color: var(--primary-color);
+}
+
+.qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+  padding: 16px;
+}
+
+.qr-placeholder svg {
+  width: 64px;
+  height: 64px;
+  stroke: var(--text-secondary);
+}
+
+.qr-placeholder span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#reader {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+#reader video {
+  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 14px;
+}
+
+/* Nhãn ngăn cách (Hoặc) */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.divider:not(:empty)::before {
+  margin-right: .5em;
+}
+
+.divider:not(:empty)::after {
+  margin-left: .5em;
+}
+
+/* Nhập mã thủ công */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.btn-primary {
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  filter: brightness(0.95);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Nút chuyển đổi giao diện sáng tối ở góc phải dưới */
+.theme-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.theme-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+}
+
+/* CSS cho Thông báo/Lỗi */
+.toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  padding: 14px 24px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast-error {
+  background-color: var(--error-color);
+}
+
+.toast-success {
+  background-color: var(--success-color);
+}
+
+/* CSS cho Trang 2 - Checklist */
+.checklist-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  cursor: pointer;
+}
+
+.task-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.task-card input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--text-secondary);
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.task-card input[type="checkbox"]:checked {
+  background: var(--primary-gradient);
+  border-color: transparent;
+}
+
+.task-card input[type="checkbox"]:checked::after {
+  content: '✔';
+  color: white;
+  font-size: 14px;
+}
+
+.task-text {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.task-card.checked .task-text {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+/* Phần ghi chú */
+.notes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  resize: none;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Nút chuyển đổi Giao diện (Máy tính / Điện thoại) ở góc phải dưới */
+.layout-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 74px; /* Cách nút Theme 54px */
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.layout-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.layout-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+}
+
+/* Biểu tượng hiển thị trạng thái chế độ */
+.layout-toggle-btn .mode-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  font-size: 8px;
+  background-color: #0284c7;
+  color: white;
+  padding: 1px 4px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* =========================================================================
+   ÉP BUỘC GIAO DIỆN (FORCED LAYOUTS - MANUAL OVERRIDE)
+   ========================================================================= */
+
+/* Ép buộc giao diện MÁY TÍNH (Forced Desktop) */
+body.forced-desktop {
+  padding: 32px !important;
+}
+
+body.forced-desktop .container {
+  max-width: 1200px !important;
+  padding: 40px !important;
+  gap: 36px !important;
+}
+
+body.forced-desktop .header h1 {
+  font-size: 32px !important;
+}
+
+body.forced-desktop .desktop-layout {
+  display: grid !important;
+  grid-template-columns: 1.1fr 1fr 1.2fr !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+body.forced-desktop .layout-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+/* =========================================================================
+   BỐ CỤC RESPONSIVE TỰ ĐỘNG CHO DESKTOP (SCREEN >= 992PX)
+   ========================================================================= */
+@media (min-width: 992px) {
+  /* Chỉ áp dụng bố cục máy tính khi KHÔNG ép buộc điện thoại */
+  body:not(.forced-mobile) {
+    padding: 32px;
+  }
+  
+  body:not(.forced-mobile) .container {
+    max-width: 1200px; /* Chiều rộng lớn để chứa 3 cột */
+    padding: 40px;
+    gap: 36px;
+  }
+
+  body:not(.forced-mobile) .header h1 {
+    font-size: 32px;
+  }
+
+  /* Chia thành 3 cột cho Trang 2: Sơ đồ | Danh sách | Chi tiết */
+  body:not(.forced-mobile) .desktop-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+  }
+  
+  body:not(.forced-mobile) .layout-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* =========================================================================
+   CỬA SỔ NỔI XEM ẢNH MẪU KHOANG (MODAL OVERLAY & CONTAINER)
+   ========================================================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  width: 90%;
+  max-width: 500px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.show .modal-container {
+  transform: scale(1) translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--bg-primary);
+  color: var(--error-color);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-img {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  object-fit: cover;
+  max-height: 320px;
+  background-color: var(--bg-primary);
+}
+
+.modal-footer-caption {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: center;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Badge màu sắc phục vụ tiến độ và xe */
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-block;
+  border: 1px solid transparent;
+}
+
+.badge-blue {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.badge-green {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.badge-purple {
+  background: rgba(139, 92, 246, 0.1);
+  border-color: #8b5cf6;
+  color: #8b5cf6;
+}
+
+/* Custom Scrollbar for Equipment List */
+#equipment-list-container {
+  max-height: 320px !important; /* Khống chế chiều cao tối đa cho cả PC và điện thoại */
+  overflow-y: auto !important;
+  margin-top: 8px;
+  padding-right: 8px;
+}
+
+#equipment-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+#equipment-list-container::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-radius: 4px;
+}
+
+#equipment-list-container::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+#equipment-list-container::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Vehicle Grid Layout in Modal */
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.vehicle-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.vehicle-grid img:hover {
+  transform: scale(1.02);
+  border-color: var(--primary-color);
+}
+
+/* Active vehicle body styling */
+.vehicle-body {
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.vehicle-body:hover {
+  border-color: var(--success-color) !important;
+  transform: scale(1.02);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+}
+
+.vehicle-body.active {
+  border-color: var(--success-color) !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
+}
+
+
+

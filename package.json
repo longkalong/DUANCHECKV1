@@ -1,0 +1,12 @@
+{
+  "name": "web-sheets-discord",
+  "version": "1.0.0",
+  "description": "Vehicle and equipment inspection management system",
+  "main": "discord_bot.js",
+  "scripts": {
+    "start": "node discord_bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1"
+  }
+}
