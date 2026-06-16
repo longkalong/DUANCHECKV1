@@ -51,7 +51,7 @@ async function loadSystemConfig() {
   try {
     const response = await fetch(`${GOOGLE_SCRIPT_API_URL}?action=getSystemConfig`);
     const data = await response.json();
-    if (data && data.success && data.officers) {
+    if (data && data.success && data.officers && Object.keys(data.officers).length > 0) {
       POLICE_OFFICERS = data.officers;
       console.log(`🤖 Đã đồng bộ thành công ${Object.keys(POLICE_OFFICERS).length} cán bộ từ Google Sheets!`);
     }

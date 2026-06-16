@@ -49,7 +49,7 @@ function initializeCatalogSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   
   // A. Tạo tab danh_muc_xe trống kèm header
-  let vehSheet = ss.getSheetByName("danh_muc_xe");
+  let vehSheet = getSheetByNameRobust(ss, "danh_muc_xe");
   if (!vehSheet) {
     vehSheet = ss.insertSheet("danh_muc_xe");
     vehSheet.appendRow(["BKS Xe", "Tên Phương Tiện", "Model Xe", "Mã Đội", "Tên Đội Khu Vực"]);
@@ -57,7 +57,7 @@ function initializeCatalogSheets() {
   }
   
   // B. Tạo tab danh_muc_thiet_bi trống kèm header
-  let equipSheet = ss.getSheetByName("danh_muc_thiet_bi");
+  let equipSheet = getSheetByNameRobust(ss, "danh_muc_thiet_bi");
   if (!equipSheet) {
     equipSheet = ss.insertSheet("danh_muc_thiet_bi");
     equipSheet.appendRow(["Mã Thiết Bị", "Tên Thiết Bị", "BKS Xe", "Vị Trí", "Khoang", "Cán Bộ Quản Lý", "SĐT Quản Lý", "Ảnh Thiết Bị", "Tài Liệu Hướng Dẫn"]);
@@ -65,7 +65,7 @@ function initializeCatalogSheets() {
   }
   
   // C. Tạo tab anh_khoang trống kèm header
-  let photoSheet = ss.getSheetByName("anh_khoang");
+  let photoSheet = getSheetByNameRobust(ss, "anh_khoang");
   if (!photoSheet) {
     photoSheet = ss.insertSheet("anh_khoang");
     photoSheet.appendRow(["BKS Xe", "Vị Trí", "Khoang", "Ảnh Mẫu Khoang"]);
@@ -81,7 +81,7 @@ function onOpen() {
   const todayStr = getTodayString(); // Tự động áp dụng logic 7h30 sáng
   
   const detTabName = "Chi tiết " + todayStr;
-  let detSheet = ss.getSheetByName(detTabName);
+  let detSheet = getSheetByNameRobust(ss, detTabName);
   
   if (!detSheet) {
     createNewSheetDaily();
@@ -99,12 +99,12 @@ function createNewSheetDaily() {
   // Đảm bảo các sheet danh mục đã được khởi tạo
   initializeCatalogSheets();
   
-  const vehSheet = ss.getSheetByName("danh_muc_xe");
-  const equipSheet = ss.getSheetByName("danh_muc_thiet_bi");
+  const vehSheet = getSheetByNameRobust(ss, "danh_muc_xe");
+  const equipSheet = getSheetByNameRobust(ss, "danh_muc_thiet_bi");
   
   // A. TẠO TRANG THỐNG KÊ HÀNG NGÀY
   const statTabName = "Thống kê " + todayStr;
-  let statSheet = ss.getSheetByName(statTabName);
+  let statSheet = getSheetByNameRobust(ss, statTabName);
   if (!statSheet) {
     statSheet = ss.insertSheet(statTabName, 0); // Đưa lên đầu tiên
     
@@ -163,7 +163,7 @@ function createNewSheetDaily() {
   
   // B. TẠO TRANG CHI TIẾT HÀNG NGÀY
   const detTabName = "Chi tiết " + todayStr;
-  let detSheet = ss.getSheetByName(detTabName);
+  let detSheet = getSheetByNameRobust(ss, detTabName);
   if (!detSheet) {
     detSheet = ss.insertSheet(detTabName, 1); // Đưa ở vị trí số 2
     
@@ -221,7 +221,7 @@ function createNewSheetDaily() {
 // Hàm bổ trợ: Đếm số lượng thiết bị của một xe từ danh mục
 function getEquipCountForVehicle(vehicleBks) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const equipSheet = ss.getSheetByName("danh_muc_thiet_bi");
+  const equipSheet = getSheetByNameRobust(ss, "danh_muc_thiet_bi");
   if (!equipSheet) return 0;
   
   const lastRow = equipSheet.getLastRow();
@@ -253,8 +253,8 @@ function doGet(e) {
     
     // Lấy cấu hình hệ thống động từ Google Sheets (Xe, Cán bộ)
     if (action === "getSystemConfig") {
-      const vehSheet = ss.getSheetByName("danh_muc_xe");
-      const officerSheet = ss.getSheetByName("cán_bộ");
+      const vehSheet = getSheetByNameRobust(ss, "danh_muc_xe");
+      const officerSheet = getSheetByNameRobust(ss, "cán_bộ");
       
       const vehicles = {};
       if (vehSheet) {
@@ -286,7 +286,7 @@ function doGet(e) {
       }
       
       const equipments = {};
-      const equipSheet = ss.getSheetByName("danh_muc_thiet_bi");
+      const equipSheet = getSheetByNameRobust(ss, "danh_muc_thiet_bi");
       if (equipSheet) {
         const lastRow = equipSheet.getLastRow();
         if (lastRow > 1) {
@@ -323,12 +323,12 @@ function doGet(e) {
     const detTabName = "Chi tiết " + todayStr;
     const statTabName = "Thống kê " + todayStr;
     
-    let detSheet = ss.getSheetByName(detTabName);
+    let detSheet = getSheetByNameRobust(ss, detTabName);
     
     // Nếu chưa tạo sheet ngày hôm nay, tự động chạy hàm tạo trước
     if (!detSheet) {
       createNewSheetDaily();
-      detSheet = ss.getSheetByName(detTabName);
+      detSheet = getSheetByNameRobust(ss, detTabName);
     }
     
     // A. Lấy trạng thái của toàn bộ thiết bị và cấu hình của một xe cụ thể (phục vụ Web)
@@ -337,9 +337,9 @@ function doGet(e) {
         return createJsonResponse({ success: false, error: "Missing parameter 'vehicle'" });
       }
       
-      const equipSheet = ss.getSheetByName("danh_muc_thiet_bi");
-      const vehSheet = ss.getSheetByName("danh_muc_xe");
-      const photoSheet = ss.getSheetByName("anh_khoang");
+      const equipSheet = getSheetByNameRobust(ss, "danh_muc_thiet_bi");
+      const vehSheet = getSheetByNameRobust(ss, "danh_muc_xe");
+      const photoSheet = getSheetByNameRobust(ss, "anh_khoang");
       
       // 1. Tìm thông tin model xe
       let vehicleName = "Phương tiện";
@@ -392,7 +392,7 @@ function doGet(e) {
       const fallbackData = {};
       if (latestStats.dateStr !== todayStr) {
         const prevDetTab = "Chi tiết " + latestStats.dateStr;
-        const prevDetSheet = ss.getSheetByName(prevDetTab);
+        const prevDetSheet = getSheetByNameRobust(ss, prevDetTab);
         if (prevDetSheet) {
           const lastRow = prevDetSheet.getLastRow();
           if (lastRow > 1) {
@@ -508,7 +508,7 @@ function doGet(e) {
     
     // B. Lấy danh sách thống kê toàn bộ xe trong ngày (phục vụ Bot Discord)
     if (action === "getDailySummary") {
-      const statSheet = ss.getSheetByName(statTabName);
+      const statSheet = getSheetByNameRobust(ss, statTabName);
       const lastRow = statSheet.getLastRow();
       if (lastRow <= 1) {
         return createJsonResponse({ success: true, summary: [] });
@@ -572,10 +572,10 @@ function doPost(e) {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       const todayStr = getTodayString();
       const statTabName = "Thống kê " + todayStr;
-      let statSheet = ss.getSheetByName(statTabName);
+      let statSheet = getSheetByNameRobust(ss, statTabName);
       if (!statSheet) {
         createNewSheetDaily();
-        statSheet = ss.getSheetByName(statTabName);
+        statSheet = getSheetByNameRobust(ss, statTabName);
       }
       
       const statRowIndex = findRowByCode(statSheet, vehicle);
@@ -615,13 +615,13 @@ function doPost(e) {
     const detTabName = "Chi tiết " + todayStr;
     const statTabName = "Thống kê " + todayStr;
     
-    let detSheet = ss.getSheetByName(detTabName);
-    let statSheet = ss.getSheetByName(statTabName);
+    let detSheet = getSheetByNameRobust(ss, detTabName);
+    let statSheet = getSheetByNameRobust(ss, statTabName);
     
     if (!detSheet || !statSheet) {
       createNewSheetDaily();
-      detSheet = ss.getSheetByName(detTabName);
-      statSheet = ss.getSheetByName(statTabName);
+      detSheet = getSheetByNameRobust(ss, detTabName);
+      statSheet = getSheetByNameRobust(ss, statTabName);
     }
     
     // A. Cập nhật bảng Chi tiết ngày
@@ -760,7 +760,7 @@ function sendVehicleStatsToDiscord(vehicle, fuel, water, foam, time, inspector) 
   let vehicleName = "Xe chuyên dụng";
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const officerName = getOfficerNameById(ss, inspector) || inspector;
-  const vehSheet = ss.getSheetByName("danh_muc_xe");
+  const vehSheet = getSheetByNameRobust(ss, "danh_muc_xe");
   if (vehSheet) {
     const lastRow = vehSheet.getLastRow();
     if (lastRow > 1) {
@@ -809,7 +809,7 @@ function sendVehicleCompletionToDiscord(vehicle, progress, time, inspector) {
   let vehicleName = "Xe chuyên dụng";
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const officerName = getOfficerNameById(ss, inspector) || inspector;
-  const vehSheet = ss.getSheetByName("danh_muc_xe");
+  const vehSheet = getSheetByNameRobust(ss, "danh_muc_xe");
   if (vehSheet) {
     const lastRow = vehSheet.getLastRow();
     if (lastRow > 1) {
@@ -862,7 +862,7 @@ function checkMissingReportsAndNotifyDiscord() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const todayStr = getTodayString();
   const statTabName = "Thống kê " + todayStr;
-  const statSheet = ss.getSheetByName(statTabName);
+  const statSheet = getSheetByNameRobust(ss, statTabName);
   
   if (!statSheet) {
     Logger.log("Không tìm thấy Sheet Thống kê hôm nay để quét trễ hạn.");
@@ -951,7 +951,7 @@ function getLatestVehicleStats(ss, vehicleBks, todayStr) {
     const date = new Date(today.getTime() - offset * 24 * 60 * 60 * 1000);
     const dateStr = Utilities.formatDate(date, "GMT+7", "dd-MM-yyyy");
     const statTabName = "Thống kê " + dateStr;
-    const statSheet = ss.getSheetByName(statTabName);
+    const statSheet = getSheetByNameRobust(ss, statTabName);
     
     if (statSheet) {
       const lastRow = statSheet.getLastRow();
@@ -1039,7 +1039,7 @@ function createJsonResponse(data) {
 // Lấy tên cán bộ theo số hiệu
 function getOfficerNameById(ss, id) {
   if (!id) return "";
-  const sheet = ss.getSheetByName("cán_bộ");
+  const sheet = getSheetByNameRobust(ss, "cán_bộ");
   if (!sheet) return id;
   const lastRow = sheet.getLastRow();
   if (lastRow <= 1) return id;
@@ -1050,4 +1050,31 @@ function getOfficerNameById(ss, id) {
     }
   }
   return id;
+}
+
+
+// Hàm lấy sheet bằng tên không phân biệt hoa thường, dấu tiếng việt, khoảng trắng hay gạch dưới
+function getSheetByNameRobust(ss, name) {
+  if (!ss) return null;
+  var sheet = ss.getSheetByName(name);
+  if (sheet) return sheet;
+  
+  var normalizedTarget = normalizeSheetName(name);
+  var sheets = ss.getSheets();
+  for (var i = 0; i < sheets.length; i++) {
+    if (normalizeSheetName(sheets[i].getName()) === normalizedTarget) {
+      return sheets[i];
+    }
+  }
+  return null;
+}
+
+function normalizeSheetName(name) {
+  if (!name) return "";
+  return name.toString().toLowerCase()
+    .replace(/_/g, " ")
+    .replace(/-/g, " ")
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }

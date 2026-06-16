@@ -172,17 +172,26 @@
         .then(res => res.json())
         .then(data => {
           if (data && data.success) {
-            VEHICLES = data.vehicles || {};
-            POLICE_OFFICERS = data.officers || {};
-            if (data.equipments) {
+            let updated = false;
+            if (data.vehicles && Object.keys(data.vehicles).length > 0) {
+              VEHICLES = data.vehicles;
+              localStorage.setItem('system_vehicles', JSON.stringify(VEHICLES));
+              updated = true;
+            }
+            if (data.officers && Object.keys(data.officers).length > 0) {
+              POLICE_OFFICERS = data.officers;
+              localStorage.setItem('system_officers', JSON.stringify(POLICE_OFFICERS));
+              updated = true;
+            }
+            if (data.equipments && Object.keys(data.equipments).length > 0) {
               EQUIPMENT_DB = data.equipments;
+              localStorage.setItem('system_equipments', JSON.stringify(EQUIPMENT_DB));
+              updated = true;
             }
             
-            // Lưu lại vào cache
-            localStorage.setItem('system_vehicles', JSON.stringify(VEHICLES));
-            localStorage.setItem('system_officers', JSON.stringify(POLICE_OFFICERS));
-            localStorage.setItem('system_equipments', JSON.stringify(EQUIPMENT_DB));
-            console.log("Đã đồng bộ hóa thành công danh mục xe, cán bộ & thiết bị từ Google Sheets!");
+            if (updated) {
+              console.log("Đã đồng bộ hóa thành công dữ liệu cập nhật từ Google Sheets!");
+            }
             
             // Re-validate cán bộ nếu đang nhập dở
             validateInspector();
