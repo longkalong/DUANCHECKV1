@@ -1,11 +1,11 @@
-﻿Mã Thiết Bị,Tên Thiết Bị,BKS Xe,Vị Trí,Khoang,Cán Bộ Quản Lý,SĐT Quản Lý,Ảnh Thiết Bị,Tài Liệu Hướng Dẫn
-14A01582LL3MB01,Máy bơm số 01,14A01582,LL,3,Đ/c Lê Văn C,0901.234.567,https://longkalong.github.io/DUANCHECKV1/images/equipment_pump.png,https://example.com/huong-dan-bao-tri-mb01.pdf
-14A01582LL1LA001,Lăng A số 001,14A01582,LL,1,Đ/c Nguyễn Văn A,0912.345.678,https://longkalong.github.io/DUANCHECKV1/images/equipment_nozzle.png,https://example.com/huong-dan-bao-tri-la001.pdf
-14A01582RR2VA001,Vòi A số 001,14A01582,RR,2,Đ/c Ngô Văn F,0956.789.012,https://longkalong.github.io/DUANCHECKV1/images/equipment_hose.png,https://example.com/huong-dan-bao-tri-va001.pdf
-14A01582BS0RDN003,Rìu đa năng số 003,14A01582,BS,10,Đ/c Lê Văn C,0901.234.567,https://longkalong.github.io/DUANCHECKV1/images/equipment_axe.png,https://example.com/huong-dan-bao-tri-rdn003.pdf
-14A01582RR3SCBA010,Bộ mặt nạ phòng độc cách ly,14A01582,RR,3,Đ/c Nguyễn Văn A,0912.345.678,https://longkalong.github.io/DUANCHECKV1/images/equipment_scba.png,https://example.com/huong-dan-bao-tri-scba010.pdf
-14A99999LL2MB01,Máy bơm số 01,14A99999,LL,2,Đ/c Hoàng Thị E,0945.678.901,https://longkalong.github.io/DUANCHECKV1/images/equipment_pump.png,https://example.com/huong-dan-bao-tri-mb01.pdf
-14A99999LL4LA001,Lăng A số 001,14A99999,LL,4,Đ/c Nguyễn Văn A,0912.345.678,https://longkalong.github.io/DUANCHECKV1/images/equipment_nozzle.png,https://example.com/huong-dan-bao-tri-la001.pdf
-14A99999RR1VA001,Vòi A số 001,14A99999,RR,1,Đ/c Trần Thị B,0987.654.321,https://longkalong.github.io/DUANCHECKV1/images/equipment_hose.png,https://example.com/huong-dan-bao-tri-va001.pdf
-14A99999BS0RDN003,Rìu đa năng số 003,14A99999,BS,10,Đ/c Ngô Văn F,0956.789.012,https://longkalong.github.io/DUANCHECKV1/images/equipment_axe.png,https://example.com/huong-dan-bao-tri-rdn003.pdf
-14A99999RR4SCBA010,Bộ mặt nạ phòng độc cách ly,14A99999,RR,4,Đ/c Hoàng Thị E,0945.678.901,https://longkalong.github.io/DUANCHECKV1/images/equipment_scba.png,https://example.com/huong-dan-bao-tri-scba010.pdf
+Ảnh Thiết Bị
+https://longkalong.github.io/DUANCHECKV1/images/equipment_pump.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_nozzle.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_hose.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_axe.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_scba.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_pump.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_nozzle.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_hose.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_axe.png
+https://longkalong.github.io/DUANCHECKV1/images/equipment_scba.png
