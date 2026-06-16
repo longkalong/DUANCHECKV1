@@ -602,20 +602,27 @@
     const cachedVehicles = localStorage.getItem('system_vehicles');
     const cachedOfficers = localStorage.getItem('system_officers');
     const cachedEquipments = localStorage.getItem('system_equipments');
-    if (cachedVehicles) {
-      try {
-        VEHICLES = JSON.parse(cachedVehicles);
-      } catch(e) { console.error(e); }
-    }
-    if (cachedOfficers) {
-      try {
-        POLICE_OFFICERS = JSON.parse(cachedOfficers);
-      } catch(e) { console.error(e); }
-    }
-    if (cachedEquipments) {
-      try {
-        EQUIPMENT_DB = JSON.parse(cachedEquipments);
-      } catch(e) { console.error(e); }
+    try {
+      if (cachedVehicles) {
+        const parsedVeh = JSON.parse(cachedVehicles);
+        if (parsedVeh && Object.keys(parsedVeh).length > 0) {
+          VEHICLES = parsedVeh;
+        }
+      }
+      if (cachedOfficers) {
+        const parsedOff = JSON.parse(cachedOfficers);
+        if (parsedOff && Object.keys(parsedOff).length > 0) {
+          POLICE_OFFICERS = parsedOff;
+        }
+      }
+      if (cachedEquipments) {
+        const parsedEq = JSON.parse(cachedEquipments);
+        if (parsedEq && Object.keys(parsedEq).length > 0) {
+          EQUIPMENT_DB = parsedEq;
+        }
+      }
+    } catch(e) {
+      console.error("Lỗi phân tích cú pháp cache:", e);
     }
 
     let currentVehicle = ""; // BKS xe hiện tại (ví dụ: 14A01582)

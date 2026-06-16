@@ -152,17 +152,28 @@
       const cachedVehicles = localStorage.getItem('system_vehicles');
       const cachedOfficers = localStorage.getItem('system_officers');
       const cachedEquipments = localStorage.getItem('system_equipments');
-      if (cachedVehicles && cachedOfficers) {
-        try {
-          VEHICLES = JSON.parse(cachedVehicles);
-          POLICE_OFFICERS = JSON.parse(cachedOfficers);
-          if (cachedEquipments) {
-            EQUIPMENT_DB = JSON.parse(cachedEquipments);
+      try {
+        if (cachedVehicles) {
+          const parsedVeh = JSON.parse(cachedVehicles);
+          if (parsedVeh && Object.keys(parsedVeh).length > 0) {
+            VEHICLES = parsedVeh;
           }
-          console.log("Đã tải cấu hình hệ thống từ bộ nhớ đệm (localStorage).");
-        } catch (e) {
-          console.error("Lỗi phân tích cú pháp cache: ", e);
         }
+        if (cachedOfficers) {
+          const parsedOff = JSON.parse(cachedOfficers);
+          if (parsedOff && Object.keys(parsedOff).length > 0) {
+            POLICE_OFFICERS = parsedOff;
+          }
+        }
+        if (cachedEquipments) {
+          const parsedEq = JSON.parse(cachedEquipments);
+          if (parsedEq && Object.keys(parsedEq).length > 0) {
+            EQUIPMENT_DB = parsedEq;
+          }
+        }
+        console.log("Đã tải cấu hình hệ thống từ bộ nhớ đệm (localStorage).");
+      } catch (e) {
+        console.error("Lỗi phân tích cú pháp cache: ", e);
       }
 
       // 2. Gọi API để lấy dữ liệu mới nhất từ Google Sheets nếu có kết nối
