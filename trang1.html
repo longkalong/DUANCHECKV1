@@ -143,7 +143,47 @@
   <div id="toast" class="toast toast-error">Mã CODE không hợp lệ!</div>
 
   <script>
+    const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbz9fsdUiMlUXIBMM3eoVX5Bbp_JKU1h5KOKkooXJBK1RmryHDJx-1Q_XjmrZ7781bBG/exec";
     let html5QrcodeScanner = null;
+
+    // Tải cấu hình hệ thống động từ Google Sheets (Xe & Cán bộ)
+    function loadSystemConfig() {
+      // 1. Tải cache từ localStorage trước để hoạt động offline
+      const cachedVehicles = localStorage.getItem('system_vehicles');
+      const cachedOfficers = localStorage.getItem('system_officers');
+      if (cachedVehicles && cachedOfficers) {
+        try {
+          VEHICLES = JSON.parse(cachedVehicles);
+          POLICE_OFFICERS = JSON.parse(cachedOfficers);
+          console.log("Đã tải cấu hình hệ thống từ bộ nhớ đệm (localStorage).");
+        } catch (e) {
+          console.error("Lỗi phân tích cú pháp cache: ", e);
+        }
+      }
+
+      // 2. Gọi API để lấy dữ liệu mới nhất từ Google Sheets nếu có kết nối
+      if (!GOOGLE_SCRIPT_API_URL) return;
+
+      fetch(`${GOOGLE_SCRIPT_API_URL}?action=getSystemConfig`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.success) {
+            VEHICLES = data.vehicles || {};
+            POLICE_OFFICERS = data.officers || {};
+            
+            // Lưu lại vào cache
+            localStorage.setItem('system_vehicles', JSON.stringify(VEHICLES));
+            localStorage.setItem('system_officers', JSON.stringify(POLICE_OFFICERS));
+            console.log("Đã đồng bộ hóa thành công danh mục xe & cán bộ từ Google Sheets!");
+            
+            // Re-validate cán bộ nếu đang nhập dở
+            validateInspector();
+          }
+        })
+        .catch(err => {
+          console.warn("Không thể đồng bộ danh mục từ Sheets (Ngoại tuyến). Sử dụng cache/fallback tĩnh: ", err);
+        });
+    }
 
     // Khởi tạo Theme
     function initTheme() {
@@ -362,6 +402,7 @@
     window.onload = () => {
       initTheme();
       initLayout();
+      loadSystemConfig();
     };
   </script>
 </body>

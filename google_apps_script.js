@@ -251,6 +251,47 @@ function doGet(e) {
     // Đảm bảo bảng tính đã được nạp cấu hình danh mục
     initializeCatalogSheets();
     
+    // Lấy cấu hình hệ thống động từ Google Sheets (Xe, Cán bộ)
+    if (action === "getSystemConfig") {
+      const vehSheet = ss.getSheetByName("danh_muc_xe");
+      const officerSheet = ss.getSheetByName("cán_bộ");
+      
+      const vehicles = {};
+      if (vehSheet) {
+        const lastRow = vehSheet.getLastRow();
+        if (lastRow > 1) {
+          const data = vehSheet.getRange(2, 1, lastRow - 1, 5).getValues();
+          for (let i = 0; i < data.length; i++) {
+            const bks = data[i][0].toString().toUpperCase();
+            vehicles[bks] = {
+              name: data[i][1].toString(),
+              model: data[i][2].toString(),
+              teamCode: data[i][3] ? data[i][3].toString() : "",
+              teamName: data[i][4] ? data[i][4].toString() : ""
+            };
+          }
+        }
+      }
+      
+      const officers = {};
+      if (officerSheet) {
+        const lastRow = officerSheet.getLastRow();
+        if (lastRow > 1) {
+          const data = officerSheet.getRange(2, 1, lastRow - 1, 2).getValues();
+          for (let i = 0; i < data.length; i++) {
+            const id = data[i][0].toString().trim();
+            officers[id] = data[i][1].toString().trim();
+          }
+        }
+      }
+      
+      return createJsonResponse({
+        success: true,
+        vehicles: vehicles,
+        officers: officers
+      });
+    }
+    
     const detTabName = "Chi tiết " + todayStr;
     const statTabName = "Thống kê " + todayStr;
     
@@ -395,6 +436,7 @@ function doGet(e) {
                 status: equipStatus,
                 lastMaintenance: equipLastMaintenance,
                 lastInspector: equipLastInspector,
+                lastInspectorName: getOfficerNameById(ss, equipLastInspector),
                 fuel: equipFuel
               };
             }
@@ -458,6 +500,7 @@ function doGet(e) {
           progress: latestStats.progress,
           status: latestStats.status,
           lastInspector: latestStats.lastInspector,
+          lastInspectorName: getOfficerNameById(ss, latestStats.lastInspector),
           lastTime: latestStats.lastTime,
           team: data[i][7] || "",
           fuel: latestStats.fuel,
@@ -958,4 +1001,20 @@ function findRowByCode(sheet, code) {
 function createJsonResponse(data) {
   return ContentService.createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Lấy tên cán bộ theo số hiệu
+function getOfficerNameById(ss, id) {
+  if (!id) return "";
+  const sheet = ss.getSheetByName("cán_bộ");
+  if (!sheet) return id;
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return id;
+  const data = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+  for (let i = 0; i < data.length; i++) {
+    if (data[i][0].toString().trim() === id.toString().trim()) {
+      return data[i][1].toString().trim();
+    }
+  }
+  return id;
 }

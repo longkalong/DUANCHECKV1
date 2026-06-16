@@ -179,7 +179,7 @@ client.on('messageCreate', async (message) => {
 
       teamVehicles.forEach(row => {
         const statusIcon = row.status === "Hoàn thành" ? "✅" : "⚠️";
-        const inspectorName = POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
+        const inspectorName = row.lastInspectorName || POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
         const inspectorStr = row.lastInspector ? `\n• Cán bộ cuối: ${inspectorName}` : "";
         const timeStr = row.lastTime ? `\n• Thời gian: ${row.lastTime}` : "";
         let statsStr = "";
@@ -235,7 +235,7 @@ client.on('messageCreate', async (message) => {
 
       summary.forEach(row => {
         const statusIcon = row.status === "Hoàn thành" ? "✅" : "⚠️";
-        const inspectorName = POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
+        const inspectorName = row.lastInspectorName || POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
         const inspectorStr = row.lastInspector ? `\n• Cán bộ cuối: ${inspectorName}` : "";
         const timeStr = row.lastTime ? `\n• Thời gian: ${row.lastTime}` : "";
         
@@ -383,7 +383,7 @@ client.on('messageCreate', async (message) => {
         completedTeams.forEach(item => {
           let valueStr = "";
           item.vehicles.forEach(row => {
-            const inspectorName = POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
+            const inspectorName = row.lastInspectorName || POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
             valueStr += `• **${row.name}** (${row.vehicle}) - Check bởi: ${inspectorName}\n`;
           });
           embed.addFields({ name: `👥 Đội ${item.team}`, value: valueStr });

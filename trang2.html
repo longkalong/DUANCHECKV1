@@ -598,6 +598,20 @@
     // URL Google Apps Script Web App (Triển khai thật thì dán vào đây)
     const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbz9fsdUiMlUXIBMM3eoVX5Bbp_JKU1h5KOKkooXJBK1RmryHDJx-1Q_XjmrZ7781bBG/exec"; 
 
+    // Nạp cấu hình từ cache localStorage nếu có (đồng bộ danh mục xe & cán bộ)
+    const cachedVehicles = localStorage.getItem('system_vehicles');
+    const cachedOfficers = localStorage.getItem('system_officers');
+    if (cachedVehicles) {
+      try {
+        VEHICLES = JSON.parse(cachedVehicles);
+      } catch(e) { console.error(e); }
+    }
+    if (cachedOfficers) {
+      try {
+        POLICE_OFFICERS = JSON.parse(cachedOfficers);
+      } catch(e) { console.error(e); }
+    }
+
     let currentVehicle = ""; // BKS xe hiện tại (ví dụ: 14A01582)
     let currentInspector = ""; // Số hiệu CAND (ví dụ: 111111)
     let selectedCompartmentPos = null; // 'LL', 'RR', 'BS'
@@ -913,7 +927,7 @@
       document.getElementById('det-notes').textContent = item.notes || "Không có";
       document.getElementById('det-date').textContent = item.lastMaintenance || "Chưa có";
       
-      const inspectorName = POLICE_OFFICERS[item.lastInspector] || "Chưa xác định";
+      const inspectorName = item.lastInspectorName || POLICE_OFFICERS[item.lastInspector] || item.lastInspector || "Chưa xác định";
       document.getElementById('det-inspector').textContent = item.lastInspector ? `${inspectorName} (${item.lastInspector})` : "Chưa có";
 
       // Lấy cán bộ quản lý khoang xe tương ứng

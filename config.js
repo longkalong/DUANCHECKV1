@@ -3,7 +3,7 @@
  */
 
 // Danh sách 6 cán bộ chiến sĩ Công an (Số hiệu CAND 6 chữ số)
-const POLICE_OFFICERS = {
+let POLICE_OFFICERS = {
   "111111": "Nguyễn Văn A",
   "222222": "Trần Thị B",
   "333333": "Lê Văn C",
@@ -39,7 +39,7 @@ const COMPARTMENT_MANAGERS = {
 };
 
 // Ánh xạ ảnh mẫu chụp thực tế của từng khoang xe để nhân viên tự so sánh đối chiếu
-const COMPARTMENT_PHOTOS = {
+let COMPARTMENT_PHOTOS = {
   // --- XE 1 (14A01582) ---
   "14A01582-LL-1": "images/equipment_nozzle.png",
   "14A01582-LL-2": "images/vehicle_side.png",
@@ -64,7 +64,7 @@ const COMPARTMENT_PHOTOS = {
 };
 
 // Danh sách 2 xe chuyên dụng (BKS)
-const VEHICLES = {
+let VEHICLES = {
   "14A01582": {
     name: "Xe chữa cháy số 1",
     model: "Hino Ranger",
@@ -91,7 +91,7 @@ const EQUIPMENT_TYPES = {
 // Danh sách 10 thiết bị phân bổ trên 2 xe (mỗi thiết bị chỉ ở trên 1 xe)
 // Mã code dạng: [BKS_8_KÝ_TỰ][VỊ_TRÍ_2_KÝ_TỰ][KHOANG_1_KÝ_TỰ][LOẠI_THIẾT_BỊ]
 // Vị trí: LL (Trái), RR (Phải), BS (Đằng sau). Khoang sau (10) ký hiệu là 0 ở vị trí thứ 11.
-const EQUIPMENT_DB = {
+let EQUIPMENT_DB = {
   // --- THIẾT BỊ TRÊN XE 1 (14A01582) ---
   "14A01582LL3MB01": {
     name: "Máy bơm số 01",
