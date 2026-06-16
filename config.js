@@ -41,26 +41,26 @@ const COMPARTMENT_MANAGERS = {
 // Ánh xạ ảnh mẫu chụp thực tế của từng khoang xe để nhân viên tự so sánh đối chiếu
 const COMPARTMENT_PHOTOS = {
   // --- XE 1 (14A01582) ---
-  "14A01582-LL-1": "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600",
-  "14A01582-LL-2": "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600",
-  "14A01582-LL-3": "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600",
-  "14A01582-LL-4": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=600",
-  "14A01582-RR-1": "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600",
-  "14A01582-RR-2": "https://images.unsplash.com/photo-1504224498597-051545c308ad?w=600",
-  "14A01582-RR-3": "https://images.unsplash.com/photo-1504224498597-051545c308ad?w=600",
-  "14A01582-RR-4": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=600",
-  "14A01582-BS-10": "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600",
+  "14A01582-LL-1": "images/equipment_nozzle.png",
+  "14A01582-LL-2": "images/vehicle_side.png",
+  "14A01582-LL-3": "images/equipment_pump.png",
+  "14A01582-LL-4": "images/vehicle_side.png",
+  "14A01582-RR-1": "images/vehicle_side.png",
+  "14A01582-RR-2": "images/equipment_hose.png",
+  "14A01582-RR-3": "images/equipment_scba.png",
+  "14A01582-RR-4": "images/vehicle_side.png",
+  "14A01582-BS-10": "images/equipment_axe.png",
 
   // --- XE 2 (14A99999) ---
-  "14A99999-LL-1": "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600",
-  "14A99999-LL-2": "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600",
-  "14A99999-LL-3": "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=600",
-  "14A99999-LL-4": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=600",
-  "14A99999-RR-1": "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600",
-  "14A99999-RR-2": "https://images.unsplash.com/photo-1504224498597-051545c308ad?w=600",
-  "14A99999-RR-3": "https://images.unsplash.com/photo-1504224498597-051545c308ad?w=600",
-  "14A99999-RR-4": "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=600",
-  "14A99999-BS-10": "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600"
+  "14A99999-LL-1": "images/vehicle_side.png",
+  "14A99999-LL-2": "images/equipment_pump.png",
+  "14A99999-LL-3": "images/vehicle_side.png",
+  "14A99999-LL-4": "images/equipment_nozzle.png",
+  "14A99999-RR-1": "images/equipment_hose.png",
+  "14A99999-RR-2": "images/vehicle_side.png",
+  "14A99999-RR-3": "images/vehicle_side.png",
+  "14A99999-RR-4": "images/equipment_scba.png",
+  "14A99999-BS-10": "images/equipment_axe.png"
 };
 
 // Danh sách 2 xe chuyên dụng (BKS)
@@ -103,7 +103,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "12/06/2026",
     lastInspector: "111111", // Cán bộ kiểm tra gần nhất
     fuel: "85%",
-    image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=300" // Ảnh mẫu bơm nước
+    image: "images/equipment_pump.png" // Ảnh mẫu bơm nước
   },
   "14A01582LL1LA001": {
     name: "Lăng A số 001",
@@ -115,7 +115,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "10/06/2026",
     lastInspector: "222222",
     fuel: "Không áp dụng",
-    image: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=300" // Ảnh vòi rồng cứu hỏa
+    image: "images/equipment_nozzle.png" // Ảnh vòi rồng cứu hỏa
   },
   "14A01582RR2VA001": {
     name: "Vòi A số 001",
@@ -127,7 +127,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "08/06/2026",
     lastInspector: "333333",
     fuel: "Không áp dụng",
-    image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=300"
+    image: "images/equipment_hose.png"
   },
   "14A01582BS0RDN003": {
     name: "Rìu đa năng số 003",
@@ -139,7 +139,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "05/06/2026",
     lastInspector: "444444",
     fuel: "Không áp dụng",
-    image: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=300"
+    image: "images/equipment_axe.png"
   },
   "14A01582RR3SCBA010": {
     name: "Bộ mặt nạ phòng độc cách ly số 10",
@@ -151,7 +151,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "15/06/2026",
     lastInspector: "111111",
     fuel: "Bình khí 92%",
-    image: "https://images.unsplash.com/photo-1504224498597-051545c308ad?w=300"
+    image: "images/equipment_scba.png"
   },
 
   // --- THIẾT BỊ TRÊN XE 2 (14A99999) ---
@@ -165,7 +165,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "11/06/2026",
     lastInspector: "555555",
     fuel: "90%",
-    image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=300"
+    image: "images/equipment_pump.png"
   },
   "14A99999LL4LA001": {
     name: "Lăng A số 001",
@@ -177,7 +177,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "09/06/2026",
     lastInspector: "666666",
     fuel: "Không áp dụng",
-    image: "https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=300"
+    image: "images/equipment_nozzle.png"
   },
   "14A99999RR1VA001": {
     name: "Vòi A số 001",
@@ -189,7 +189,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "07/06/2026",
     lastInspector: "222222",
     fuel: "Không áp dụng",
-    image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=300"
+    image: "images/equipment_hose.png"
   },
   "14A99999BS0RDN003": {
     name: "Rìu đa năng số 003",
@@ -201,7 +201,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "04/06/2026",
     lastInspector: "333333",
     fuel: "Không áp dụng",
-    image: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=300"
+    image: "images/equipment_axe.png"
   },
   "14A99999RR4SCBA010": {
     name: "Bộ mặt nạ phòng độc cách ly số 10",
@@ -213,7 +213,7 @@ const EQUIPMENT_DB = {
     lastMaintenance: "14/06/2026",
     lastInspector: "111111",
     fuel: "Bình khí 95%",
-    image: "https://images.unsplash.com/photo-1504224498597-051545c308ad?w=300"
+    image: "images/equipment_scba.png"
   }
 };
 
