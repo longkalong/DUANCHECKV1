@@ -21,10 +21,10 @@ if (fs.existsSync(path.join(__dirname, '.env'))) {
 // CẤU HÌNH BOT DISCORD CỦA BẠN TẠI ĐÂY
 // =========================================================================
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
-const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbz9fsdUiMlUXIBMM3eoVX5Bbp_JKU1h5KOKkooXJBK1RmryHDJx-1Q_XjmrZ7781bBG/exec";
+const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyHU8ec7lQvqYW4McM01TK8DOni2Z1JRrBHlyau_MdbOdYFvVlmnOq141g4RE2TRMyi/exec";
 
-// Danh sách cán bộ chiến sĩ Công an (Số hiệu CAND 6 chữ số)
-const POLICE_OFFICERS = {
+// Danh sách cán bộ chiến sĩ Công an (Số hiệu CAND 6 chữ số) - Sẽ được tải động từ Google Sheets
+let POLICE_OFFICERS = {
   "111111": "Nguyễn Văn A",
   "222222": "Trần Thị B",
   "333333": "Lê Văn C",
@@ -42,8 +42,30 @@ const client = new Client({
   ]
 });
 
-client.once('clientReady', () => {
+// Hàm đồng bộ cấu hình hệ thống (danh sách cán bộ) từ Google Sheets
+async function loadSystemConfig() {
+  if (GOOGLE_SCRIPT_API_URL === "YOUR_GOOGLE_SCRIPT_API_URL_HERE" || !GOOGLE_SCRIPT_API_URL) {
+    console.log("⚠️ GOOGLE_SCRIPT_API_URL chưa được cấu hình để đồng bộ cán bộ.");
+    return;
+  }
+  try {
+    const response = await fetch(`${GOOGLE_SCRIPT_API_URL}?action=getSystemConfig`);
+    const data = await response.json();
+    if (data && data.success && data.officers) {
+      POLICE_OFFICERS = data.officers;
+      console.log(`🤖 Đã đồng bộ thành công ${Object.keys(POLICE_OFFICERS).length} cán bộ từ Google Sheets!`);
+    }
+  } catch (error) {
+    console.error("❌ Lỗi đồng bộ cán bộ từ Google Sheets:", error.message);
+  }
+}
+
+client.once('ready', async () => {
   console.log(`🤖 Bot Discord đã sẵn sàng! Đăng nhập dưới tên: ${client.user.tag}`);
+  // Nạp cấu hình khi bot khởi động
+  await loadSystemConfig();
+  // Đặt lịch tải lại cấu hình sau mỗi 10 phút (600,000 ms)
+  setInterval(loadSystemConfig, 600000);
 });
 
 client.on('messageCreate', async (message) => {

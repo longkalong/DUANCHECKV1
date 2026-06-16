@@ -596,11 +596,12 @@
 
   <script>
     // URL Google Apps Script Web App (Triển khai thật thì dán vào đây)
-    const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbz9fsdUiMlUXIBMM3eoVX5Bbp_JKU1h5KOKkooXJBK1RmryHDJx-1Q_XjmrZ7781bBG/exec"; 
+    const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyHU8ec7lQvqYW4McM01TK8DOni2Z1JRrBHlyau_MdbOdYFvVlmnOq141g4RE2TRMyi/exec"; 
 
-    // Nạp cấu hình từ cache localStorage nếu có (đồng bộ danh mục xe & cán bộ)
+    // Nạp cấu hình từ cache localStorage nếu có (đồng bộ danh mục xe, cán bộ & thiết bị)
     const cachedVehicles = localStorage.getItem('system_vehicles');
     const cachedOfficers = localStorage.getItem('system_officers');
+    const cachedEquipments = localStorage.getItem('system_equipments');
     if (cachedVehicles) {
       try {
         VEHICLES = JSON.parse(cachedVehicles);
@@ -609,6 +610,11 @@
     if (cachedOfficers) {
       try {
         POLICE_OFFICERS = JSON.parse(cachedOfficers);
+      } catch(e) { console.error(e); }
+    }
+    if (cachedEquipments) {
+      try {
+        EQUIPMENT_DB = JSON.parse(cachedEquipments);
       } catch(e) { console.error(e); }
     }
 

@@ -2,16 +2,16 @@
  * GOOGLE APPS SCRIPT - BỘ NÃO KẾT NỐI GOOGLE SHEETS VỚI WEB VÀ DISCORD
  * (MÃ NGUỒN SẠCH - NẠP DỮ LIỆU ĐỘNG TỪ GOOGLE SHEET CỦA BẠN)
  * 
- * HƯỚNG DẪN SAO CHÉP & CÀI ĐẶT:
- * 1. Mở file Google Sheet chính của bạn (nơi bạn đã nhập dữ liệu danh mục xe và thiết bị).
+ * HƯỚNG DẪN SAO CHÉP:
+ * 1. Mở file Google Sheet chính chứa 3 tab: "danh_muc_xe", "danh_muc_thiet_bi", "anh_khoang".
  * 2. Chọn Tiện ích mở rộng (Extensions) > Apps Script.
- * 3. Xóa hết code trong file "Mã.gs" (hoặc Code.gs) mặc định của Google Sheet.
+ * 3. Xóa hết code trong file "Mã.gs" mặc định của Google Sheet.
  * 4. Copy (Sao chép) toàn bộ nội dung của file này và dán vào đó.
  * 5. Cập nhật biến DISCORD_WEBHOOK_URL ở dòng dưới bằng link Webhook Discord của bạn.
- * 6. Lưu lại (phím tắt Ctrl+S hoặc click biểu tượng Lưu).
+ * 6. Lưu lại (phím tắt Ctrl+S hoặc Cmd+S).
  * 7. Bấm nút "Triển khai" (Deploy) > "Triển khai mới" (New deployment) > Chọn loại "Ứng dụng khách Web" (Web app):
  *    - Cấu hình: Thực thi dưới tên của bạn (Me), Người có quyền truy cập: Bất kỳ ai (Anyone).
- *    - Copy URL của Web App nhận được và dán vào biến `GOOGLE_SCRIPT_API_URL` ở tệp `trang2.html` và file `discord_bot.js`.
+ *    - Copy URL của Web App nhận được và dán vào biến `GOOGLE_SCRIPT_API_URL` ở tệp `trang2.html` và bot Discord.
  */
 
 // CẤU HÌNH WEBHOOK DISCORD CỦA BẠN TẠI ĐÂY
@@ -251,6 +251,75 @@ function doGet(e) {
     // Đảm bảo bảng tính đã được nạp cấu hình danh mục
     initializeCatalogSheets();
     
+    // Lấy cấu hình hệ thống động từ Google Sheets (Xe, Cán bộ)
+    if (action === "getSystemConfig") {
+      const vehSheet = ss.getSheetByName("danh_muc_xe");
+      const officerSheet = ss.getSheetByName("cán_bộ");
+      
+      const vehicles = {};
+      if (vehSheet) {
+        const lastRow = vehSheet.getLastRow();
+        if (lastRow > 1) {
+          const data = vehSheet.getRange(2, 1, lastRow - 1, 5).getValues();
+          for (let i = 0; i < data.length; i++) {
+            const bks = data[i][0].toString().toUpperCase();
+            vehicles[bks] = {
+              name: data[i][1].toString(),
+              model: data[i][2].toString(),
+              teamCode: data[i][3] ? data[i][3].toString() : "",
+              teamName: data[i][4] ? data[i][4].toString() : ""
+            };
+          }
+        }
+      }
+      
+      const officers = {};
+      if (officerSheet) {
+        const lastRow = officerSheet.getLastRow();
+        if (lastRow > 1) {
+          const data = officerSheet.getRange(2, 1, lastRow - 1, 2).getValues();
+          for (let i = 0; i < data.length; i++) {
+            const id = data[i][0].toString().trim();
+            officers[id] = data[i][1].toString().trim();
+          }
+        }
+      }
+      
+      const equipments = {};
+      const equipSheet = ss.getSheetByName("danh_muc_thiet_bi");
+      if (equipSheet) {
+        const lastRow = equipSheet.getLastRow();
+        if (lastRow > 1) {
+          const data = equipSheet.getRange(2, 1, lastRow - 1, 9).getValues();
+          for (let i = 0; i < data.length; i++) {
+            const code = data[i][0].toString().trim();
+            if (code) {
+              equipments[code] = {
+                name: data[i][1].toString(),
+                type: code.substring(11),
+                vehicle: data[i][2].toString(),
+                position: data[i][3].toString(),
+                compartment: data[i][4].toString(),
+                status: "Chưa gửi",
+                lastMaintenance: "",
+                lastInspector: "",
+                fuel: "Không áp dụng",
+                image: data[i][7] ? data[i][7].toString() : "images/vehicle_side.png",
+                docLink: data[i][8] ? data[i][8].toString() : "#"
+              };
+            }
+          }
+        }
+      }
+      
+      return createJsonResponse({
+        success: true,
+        vehicles: vehicles,
+        officers: officers,
+        equipments: equipments
+      });
+    }
+    
     const detTabName = "Chi tiết " + todayStr;
     const statTabName = "Thống kê " + todayStr;
     
@@ -395,6 +464,7 @@ function doGet(e) {
                 status: equipStatus,
                 lastMaintenance: equipLastMaintenance,
                 lastInspector: equipLastInspector,
+                lastInspectorName: getOfficerNameById(ss, equipLastInspector),
                 fuel: equipFuel
               };
             }
@@ -458,6 +528,7 @@ function doGet(e) {
           progress: latestStats.progress,
           status: latestStats.status,
           lastInspector: latestStats.lastInspector,
+          lastInspectorName: getOfficerNameById(ss, latestStats.lastInspector),
           lastTime: latestStats.lastTime,
           team: data[i][7] || "",
           fuel: latestStats.fuel,
@@ -640,6 +711,9 @@ function sendEquipmentToDiscord(code, name, tasks, notes, time, inspector, energ
     return;
   }
   
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const officerName = getOfficerNameById(ss, inspector) || inspector;
+  
   const completedCount = tasks.filter(t => t).length;
   const totalTasks = tasks.length;
   
@@ -655,7 +729,7 @@ function sendEquipmentToDiscord(code, name, tasks, notes, time, inspector, energ
       color: 34266,
       fields: [
         { name: "📍 Thiết bị", value: `**${code}** - ${name}`, inline: false },
-        { name: "👤 Người kiểm tra", value: inspector ? `Cán bộ ${inspector}` : "Không rõ", inline: true },
+        { name: "👤 Người kiểm tra", value: officerName ? `Cán bộ ${officerName}` : "Không rõ", inline: true },
         { name: "📊 Kết quả checklist", value: `Đạt **${completedCount}/${totalTasks}** nội dung\n_${checklistResult}_`, inline: true },
         { name: "🕒 Thời gian", value: time, inline: true },
         { name: "📝 Ghi chú đi kèm", value: notes ? `_${notes}_` : "_Không có ghi chú_", inline: false }
@@ -685,6 +759,7 @@ function sendVehicleStatsToDiscord(vehicle, fuel, water, foam, time, inspector) 
   // Đọc tên xe từ danh mục xe để hiển thị chính xác
   let vehicleName = "Xe chuyên dụng";
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const officerName = getOfficerNameById(ss, inspector) || inspector;
   const vehSheet = ss.getSheetByName("danh_muc_xe");
   if (vehSheet) {
     const lastRow = vehSheet.getLastRow();
@@ -708,7 +783,7 @@ function sendVehicleStatsToDiscord(vehicle, fuel, water, foam, time, inspector) 
         { name: "⛽ Nhiên liệu xe", value: fuel || "--", inline: true },
         { name: "💧 Lượng nước", value: water || "--", inline: true },
         { name: "✨ Lượng bọt", value: foam || "--", inline: true },
-        { name: "👤 Cán bộ cập nhật", value: inspector ? `Cán bộ ${inspector}` : "Không rõ", inline: true },
+        { name: "👤 Cán bộ cập nhật", value: officerName ? `Cán bộ ${officerName}` : "Không rõ", inline: true },
         { name: "🕒 Thời gian", value: time, inline: true }
       ],
       footer: {
@@ -733,6 +808,7 @@ function sendVehicleCompletionToDiscord(vehicle, progress, time, inspector) {
   // Đọc tên xe từ danh mục xe để hiển thị chính xác
   let vehicleName = "Xe chuyên dụng";
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const officerName = getOfficerNameById(ss, inspector) || inspector;
   const vehSheet = ss.getSheetByName("danh_muc_xe");
   if (vehSheet) {
     const lastRow = vehSheet.getLastRow();
@@ -755,7 +831,7 @@ function sendVehicleCompletionToDiscord(vehicle, progress, time, inspector) {
       fields: [
         { name: "🚒 Phương tiện", value: `**${vehicleName}** (${vehicle})`, inline: true },
         { name: "📊 Tiến độ tổng", value: `**${progress}** thiết bị đã check`, inline: true },
-        { name: "👤 Cán bộ kiểm tra cuối", value: inspector ? `Cán bộ ${inspector}` : "Không rõ", inline: true },
+        { name: "👤 Cán bộ kiểm tra cuối", value: officerName ? `Cán bộ ${officerName}` : "Không rõ", inline: true },
         { name: "🕒 Thời gian hoàn tất", value: time, inline: false }
       ],
       footer: {
@@ -958,4 +1034,20 @@ function findRowByCode(sheet, code) {
 function createJsonResponse(data) {
   return ContentService.createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Lấy tên cán bộ theo số hiệu
+function getOfficerNameById(ss, id) {
+  if (!id) return "";
+  const sheet = ss.getSheetByName("cán_bộ");
+  if (!sheet) return id;
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return id;
+  const data = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+  for (let i = 0; i < data.length; i++) {
+    if (data[i][0].toString().trim() === id.toString().trim()) {
+      return data[i][1].toString().trim();
+    }
+  }
+  return id;
 }

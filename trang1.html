@@ -143,18 +143,22 @@
   <div id="toast" class="toast toast-error">Mã CODE không hợp lệ!</div>
 
   <script>
-    const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbz9fsdUiMlUXIBMM3eoVX5Bbp_JKU1h5KOKkooXJBK1RmryHDJx-1Q_XjmrZ7781bBG/exec";
+    const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbyHU8ec7lQvqYW4McM01TK8DOni2Z1JRrBHlyau_MdbOdYFvVlmnOq141g4RE2TRMyi/exec";
     let html5QrcodeScanner = null;
 
-    // Tải cấu hình hệ thống động từ Google Sheets (Xe & Cán bộ)
+    // Tải cấu hình hệ thống động từ Google Sheets (Xe, Cán bộ & Thiết bị)
     function loadSystemConfig() {
       // 1. Tải cache từ localStorage trước để hoạt động offline
       const cachedVehicles = localStorage.getItem('system_vehicles');
       const cachedOfficers = localStorage.getItem('system_officers');
+      const cachedEquipments = localStorage.getItem('system_equipments');
       if (cachedVehicles && cachedOfficers) {
         try {
           VEHICLES = JSON.parse(cachedVehicles);
           POLICE_OFFICERS = JSON.parse(cachedOfficers);
+          if (cachedEquipments) {
+            EQUIPMENT_DB = JSON.parse(cachedEquipments);
+          }
           console.log("Đã tải cấu hình hệ thống từ bộ nhớ đệm (localStorage).");
         } catch (e) {
           console.error("Lỗi phân tích cú pháp cache: ", e);
@@ -170,11 +174,15 @@
           if (data && data.success) {
             VEHICLES = data.vehicles || {};
             POLICE_OFFICERS = data.officers || {};
+            if (data.equipments) {
+              EQUIPMENT_DB = data.equipments;
+            }
             
             // Lưu lại vào cache
             localStorage.setItem('system_vehicles', JSON.stringify(VEHICLES));
             localStorage.setItem('system_officers', JSON.stringify(POLICE_OFFICERS));
-            console.log("Đã đồng bộ hóa thành công danh mục xe & cán bộ từ Google Sheets!");
+            localStorage.setItem('system_equipments', JSON.stringify(EQUIPMENT_DB));
+            console.log("Đã đồng bộ hóa thành công danh mục xe, cán bộ & thiết bị từ Google Sheets!");
             
             // Re-validate cán bộ nếu đang nhập dở
             validateInspector();
