@@ -334,26 +334,26 @@
     <div class="desktop-layout">
       <!-- Cột 1: Sơ đồ xe và Bộ lọc -->
       <div class="layout-col col-diagram">
-        <span class="input-label">Sơ đồ khoang thiết bị trên xe</span>
+        <span class="input-label">Sơ đồ ngăn thiết bị trên xe</span>
         <div class="vehicle-layout-container">
           <div class="vehicle-diagram">
             <!-- Cột bên Trái (LL) -->
             <div class="vehicle-column">
               <button class="compartment-btn" id="btn-LL1" onclick="selectCompartment('LL', '1')">
                 LL1
-                <span>Khoang Trái 1</span>
+                <span>Ngăn Trái 1</span>
               </button>
               <button class="compartment-btn" id="btn-LL2" onclick="selectCompartment('LL', '2')">
                 LL2
-                <span>Khoang Trái 2</span>
+                <span>Ngăn Trái 2</span>
               </button>
               <button class="compartment-btn" id="btn-LL3" onclick="selectCompartment('LL', '3')">
                 LL3
-                <span>Khoang Trái 3</span>
+                <span>Ngăn Trái 3</span>
               </button>
               <button class="compartment-btn" id="btn-LL4" onclick="selectCompartment('LL', '4')">
                 LL4
-                <span>Khoang Trái 4</span>
+                <span>Ngăn Trái 4</span>
               </button>
             </div>
             
@@ -366,26 +366,26 @@
             <div class="vehicle-column">
               <button class="compartment-btn" id="btn-RR1" onclick="selectCompartment('RR', '1')">
                 RR1
-                <span>Khoang Phải 1</span>
+                <span>Ngăn Phải 1</span>
               </button>
               <button class="compartment-btn" id="btn-RR2" onclick="selectCompartment('RR', '2')">
                 RR2
-                <span>Khoang Phải 2</span>
+                <span>Ngăn Phải 2</span>
               </button>
               <button class="compartment-btn" id="btn-RR3" onclick="selectCompartment('RR', '3')">
                 RR3
-                <span>Khoang Phải 3</span>
+                <span>Ngăn Phải 3</span>
               </button>
               <button class="compartment-btn" id="btn-RR4" onclick="selectCompartment('RR', '4')">
                 RR4
-                <span>Khoang Phải 4</span>
+                <span>Ngăn Phải 4</span>
               </button>
             </div>
             
             <!-- Cửa sau (Khoang 10 - BS0) -->
             <button class="compartment-btn back-compartment" id="btn-BS0" onclick="selectCompartment('BS', '0')">
               10
-              <span>Khoang Sau</span>
+              <span>Ngăn Sau</span>
             </button>
           </div>
           
@@ -406,7 +406,7 @@
            </div>
           
           <button id="btn-view-photo" class="btn-primary" style="margin-top: 8px; width: 100%; display: none; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border-color: transparent;" onclick="showCompartmentPhoto()">
-            <span>📷 Xem ảnh mẫu khoang</span>
+            <span>📷 Xem ảnh mẫu ngăn</span>
           </button>
 
           <button id="btn-clear-filter" class="btn-secondary" style="margin-top: 8px;" onclick="clearCompartmentFilter()">
@@ -427,7 +427,7 @@
       <div class="layout-col col-details" id="detail-section">
         <span class="input-label">Thông tin chi tiết phương tiện</span>
         <div id="detail-placeholder" style="text-align: center; padding: 40px 20px; border: 1px dashed var(--border-color); border-radius: 18px; color: var(--text-secondary); font-size: 14px; margin-top: 8px; font-weight: 500;">
-          Vui lòng chọn một thiết bị trên danh sách hoặc nhấp vào số khoang xe để xem chi tiết.
+          Vui lòng chọn một thiết bị trên danh sách hoặc nhấp vào số ngăn xe để xem chi tiết.
         </div>
         
         <div id="detail-card-container" class="detail-card" style="display: none;">
@@ -441,8 +441,11 @@
 
           <!-- Các trường thông tin chi tiết -->
           <div class="detail-fields">
-            <span class="field-label">Tình trạng bảo quản:</span>
-            <span id="det-status" class="field-val">Hoạt động tốt</span>
+            <span class="field-label">Trạng thái:</span>
+            <span id="det-status" class="field-val">Chưa gửi</span>
+
+            <span class="field-label">Ghi chú:</span>
+            <span id="det-notes" class="field-val">Không có</span>
 
             <span class="field-label">Nhiên liệu / Năng lượng:</span>
             <span id="det-fuel" class="field-val">Không áp dụng</span>
@@ -453,7 +456,7 @@
             <span class="field-label">Người kiểm tra gần nhất:</span>
             <span id="det-inspector" class="field-val">--</span>
 
-            <span class="field-label">Cán bộ quản lý khoang:</span>
+            <span class="field-label">Cán bộ quản lý ngăn:</span>
             <span id="det-manager" class="field-val" style="color: #0284c7; font-weight: 700;">--</span>
 
             <span class="field-label">SĐT liên hệ:</span>
@@ -780,14 +783,14 @@
       // Cập nhật nhãn danh sách thiết bị
       let posText = normPos === 'LL' ? 'Bên Trái' : (normPos === 'RR' ? 'Bên Phải' : 'Đằng sau');
       let compText = compartmentNum === '0' ? '10' : compartmentNum;
-      document.getElementById('list-label').textContent = `Danh sách thiết bị (Khoang ${posText} ${compText})`;
+      document.getElementById('list-label').textContent = `Danh sách thiết bị (Ngăn ${posText} ${compText})`;
 
-      // Cập nhật nhãn và hiển thị nút xem ảnh mẫu khoang
+      // Cập nhật nhãn và hiển thị nút xem ảnh mẫu ngăn
       const viewPhotoBtn = document.getElementById('btn-view-photo');
       if (viewPhotoBtn) {
         viewPhotoBtn.style.display = 'block';
         viewPhotoBtn.onclick = showCompartmentPhoto; // Trỏ sang xem ảnh khoang
-        viewPhotoBtn.querySelector('span').textContent = `📷 Xem ảnh khoang ${normPos === 'BS' ? 'Sau 10' : (normPos === 'LL' ? 'Trái' : 'Phải') + ' ' + compText}`;
+        viewPhotoBtn.querySelector('span').textContent = `📷 Xem ảnh ngăn ${normPos === 'BS' ? 'Sau 10' : (normPos === 'LL' ? 'Trái' : 'Phải') + ' ' + compText}`;
       }
 
       // Load lại danh sách lọc theo khoang
@@ -810,7 +813,7 @@
 
       document.getElementById('list-label').textContent = `Danh sách thiết bị trên xe`;
 
-      // Ẩn nút xem ảnh mẫu khoang và đặt lại onclick về mặc định
+      // Ẩn nút xem ảnh mẫu ngăn và đặt lại onclick về mặc định
       const viewPhotoBtn = document.getElementById('btn-view-photo');
       if (viewPhotoBtn) {
         viewPhotoBtn.style.display = 'none';
@@ -844,7 +847,7 @@
       }
 
       if (items.length === 0) {
-        container.innerHTML = `<div style="text-align: center; color: var(--text-secondary); padding: 20px; font-size: 13px;">Không có thiết bị nào trong khoang này.</div>`;
+        container.innerHTML = `<div style="text-align: center; color: var(--text-secondary); padding: 20px; font-size: 13px;">Không có thiết bị nào trong ngăn này.</div>`;
         return;
       }
 
@@ -894,10 +897,11 @@
       document.getElementById('det-name').textContent = item.name;
       document.getElementById('det-id').textContent = `Mã ID: ${code}`;
       
-      // Định dạng màu sắc và font chữ cho Tình trạng bảo quản
+      // Định dạng màu sắc và font chữ cho Trạng thái
       const statusEl = document.getElementById('det-status');
-      statusEl.textContent = item.status;
-      if (item.status === "Chưa gửi") {
+      const displayStatus = item.status ? item.status.split(":")[0].trim() : "Chưa gửi";
+      statusEl.textContent = displayStatus;
+      if (displayStatus === "Chưa gửi") {
         statusEl.style.color = "#ef4444"; // Đỏ
         statusEl.style.fontWeight = "bold";
       } else {
@@ -905,7 +909,8 @@
         statusEl.style.fontWeight = "bold";
       }
       
-      document.getElementById('det-fuel').textContent = item.fuel;
+      document.getElementById('det-fuel').textContent = item.fuel || "Không áp dụng";
+      document.getElementById('det-notes').textContent = item.notes || "Không có";
       document.getElementById('det-date').textContent = item.lastMaintenance || "Chưa có";
       
       const inspectorName = POLICE_OFFICERS[item.lastInspector] || "Chưa xác định";
@@ -1025,7 +1030,7 @@
         if (chkInspect) statusArr.push("Hỏng");
         if (chkEnergy) statusArr.push(`Mức năng lượng: ${energyVal}`);
         
-        EQUIPMENT_DB[selectedEquipmentCode].status = "Đã nộp: " + (statusArr.join(", ") || "Chưa tích nội dung");
+        EQUIPMENT_DB[selectedEquipmentCode].status = "Đã nộp";
         EQUIPMENT_DB[selectedEquipmentCode].lastMaintenance = formattedDate;
         EQUIPMENT_DB[selectedEquipmentCode].lastInspector = currentInspector;
         EQUIPMENT_DB[selectedEquipmentCode].fuel = chkEnergy ? energyVal : "Không áp dụng";
@@ -1043,6 +1048,7 @@
         
         document.getElementById('det-date').textContent = formattedDate;
         document.getElementById('det-fuel').textContent = chkEnergy ? energyVal : "Không áp dụng";
+        document.getElementById('det-notes').textContent = notes || "Không có";
         const inspectorName = POLICE_OFFICERS[currentInspector] || currentInspector;
         document.getElementById('det-inspector').textContent = `${inspectorName} (${currentInspector})`;
         
@@ -1164,17 +1170,7 @@
                 const item = data.equipments[code];
                 
                 // Chuẩn bị trạng thái hiển thị
-                let statusText = item.status;
-                if (item.status === "Đã nộp" && item.tasks) {
-                  let taskDetail = [];
-                  if (item.tasks[0]) taskDetail.push("Sẵn sàng");
-                  if (item.tasks[1]) taskDetail.push("Hỏng");
-                  if (item.tasks[2]) {
-                    const energyStr = (item.fuel && item.fuel !== "Không" && item.fuel !== "Không áp dụng") ? item.fuel : "Không áp dụng";
-                    taskDetail.push(`Mức năng lượng: ${energyStr}`);
-                  }
-                  statusText = "Đã nộp: " + (taskDetail.join(", ") || "Chưa tích nội dung");
-                }
+                let statusText = item.status || "Chưa gửi";
 
                 // Ghi nhận động
                 EQUIPMENT_DB[code] = {
@@ -1193,7 +1189,7 @@
                   notes: item.notes
                 };
 
-                // Cập nhật Cán bộ quản lý khoang tương ứng
+                // Cập nhật Cán bộ quản lý ngăn tương ứng
                 const normPos = normalizePosition(item.position);
                 const managerKey = `${currentVehicle}-${normPos}-${item.compartment}`;
                 COMPARTMENT_MANAGERS[managerKey] = {
@@ -1203,7 +1199,7 @@
               }
             }
 
-            // C. Cập nhật ảnh khoang động
+            // C. Cập nhật ảnh ngăn động
             if (data.compartmentPhotos) {
               for (let key in data.compartmentPhotos) {
                 COMPARTMENT_PHOTOS[key] = data.compartmentPhotos[key];
@@ -1257,7 +1253,7 @@
       }
     }
 
-    // Cửa sổ nổi xem ảnh mẫu khoang
+    // Cửa sổ nổi xem ảnh mẫu ngăn
     function showCompartmentPhoto() {
       if (!selectedCompartmentPos || !selectedCompartmentNum) return;
       
@@ -1269,7 +1265,7 @@
       let posText = normPos === 'LL' ? 'Bên Trái' : (normPos === 'RR' ? 'Bên Phải' : 'Đằng sau');
       let compText = selectedCompartmentNum === '0' ? '10' : selectedCompartmentNum;
       
-      document.getElementById('modal-title').textContent = `Ảnh mẫu đối chiếu: Khoang ${posText} ${compText}`;
+      document.getElementById('modal-title').textContent = `Ảnh mẫu đối chiếu: Ngăn ${posText} ${compText}`;
       document.getElementById('modal-img').src = photoUrl;
       
       const modal = document.getElementById('photo-modal');
@@ -1283,7 +1279,7 @@
 
     // Khi cán bộ click vào thân xe
     function selectVehicleBody() {
-      // Bỏ kích hoạt các nút khoang
+      // Bỏ kích hoạt các nút ngăn
       document.querySelectorAll('.compartment-btn').forEach(btn => btn.classList.remove('active'));
       selectedCompartmentPos = null;
       selectedCompartmentNum = null;
@@ -1297,7 +1293,7 @@
       // Cập nhật nhãn danh sách thiết bị
       document.getElementById('list-label').textContent = `Danh sách thiết bị trên xe (Chọn thân xe)`;
       
-      // Hiện nút Xem ảnh xe, ẩn nút Xem ảnh khoang
+      // Hiện nút Xem ảnh xe, ẩn nút Xem ảnh ngăn
       const viewPhotoBtn = document.getElementById('btn-view-photo');
       if (viewPhotoBtn) {
         viewPhotoBtn.style.display = 'block';
@@ -1472,7 +1468,7 @@
       init();
     };
   </script>
-  <!-- Modal Xem ảnh mẫu khoang -->
+  <!-- Modal Xem ảnh mẫu ngăn -->
   <div id="photo-modal" class="modal-overlay" onclick="closeCompartmentPhoto()">
     <div class="modal-container" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1485,9 +1481,9 @@
         </button>
       </div>
       <div class="modal-body">
-        <img id="modal-img" class="modal-img" src="" alt="Ảnh mẫu khoang">
+        <img id="modal-img" class="modal-img" src="" alt="Ảnh mẫu ngăn">
         <p class="modal-footer-caption">
-          💡 Hãy so sánh kỹ hình ảnh khoang tiêu chuẩn trên với thực tế của khoang xe để kiểm tra xem có thiếu hụt hay sai lệch phương tiện gì không.
+          💡 Hãy so sánh kỹ hình ảnh ngăn tiêu chuẩn trên với thực tế của ngăn xe để kiểm tra xem có thiếu hụt hay sai lệch phương tiện gì không.
         </p>
       </div>
     </div>
