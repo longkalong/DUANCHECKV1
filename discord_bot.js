@@ -59,7 +59,10 @@ client.on('messageCreate', async (message) => {
       .setColor(0x0284c7)
       .setDescription("Chào các đồng chí! Dưới đây là danh sách các câu lệnh tra cứu tiến độ xe:")
       .addFields(
-        { name: "📋 Lệnh tra cứu xe", value: "`!check [BKS]` (Ví dụ: `!check 14A01582`) để kiểm tra tiến độ của một xe cụ thể.", inline: false },
+        { name: "📋 Lệnh tra cứu xe cụ thể", value: "`!check [BKS]` (Ví dụ: `!check 14A01582`) để kiểm tra tiến độ một xe.", inline: false },
+        { name: "👥 Lệnh tra cứu theo Đội", value: "`!check[MÃ_ĐỘI]` (Ví dụ: `!checkKV4`) để kiểm tra toàn bộ xe của Đội đó.", inline: false },
+        { name: "⚠️ Lệnh thống kê Chưa Hoàn Thành", value: "`!chuahoanthanh` để liệt kê danh sách các Đội chưa hoàn thành kiểm tra xe.", inline: false },
+        { name: "✅ Lệnh thống kê Đã Hoàn Thành", value: "`!hoanthanh` để liệt kê danh sách các Đội đã kiểm tra xong 100% xe.", inline: false },
         { name: "📊 Lệnh tổng hợp ngày", value: "`!summary` hoặc `!baocao` để xem tổng quan tiến độ của toàn bộ phương tiện hôm nay.", inline: false }
       )
       .setFooter({ text: "Hệ thống quản lý kiểm tra phương tiện" })
@@ -136,6 +139,71 @@ client.on('messageCreate', async (message) => {
     return;
   }
 
+  // 2.5. Lệnh !check[KV] (Ví dụ: !checkKV4)
+  if (content.startsWith('!check') && !content.startsWith('!check ')) {
+    const teamCode = content.substring(6).toUpperCase().trim();
+    if (!teamCode) {
+      await message.reply("⚠️ Vui lòng nhập mã Đội. Ví dụ: `!checkKV4`.");
+      return;
+    }
+
+    if (GOOGLE_SCRIPT_API_URL === "YOUR_GOOGLE_SCRIPT_API_URL_HERE" || !GOOGLE_SCRIPT_API_URL) {
+      await message.reply("⚠️ Bot chưa được cấu hình liên kết Google Apps Script API.");
+      return;
+    }
+
+    await message.channel.sendTyping();
+
+    try {
+      const response = await fetch(`${GOOGLE_SCRIPT_API_URL}?action=getDailySummary`);
+      const data = await response.json();
+
+      if (!data.success) {
+        await message.reply(`❌ Lỗi truy vấn: ${data.error || "Không tìm thấy dữ liệu"}`);
+        return;
+      }
+
+      const summary = data.summary || [];
+      const teamVehicles = summary.filter(row => row.team.toUpperCase() === teamCode);
+
+      if (teamVehicles.length === 0) {
+        await message.reply(`⚠️ Không tìm thấy xe nào thuộc Đội **${teamCode}** hoặc Đội chưa có thông tin kiểm tra hôm nay.`);
+        return;
+      }
+
+      const isAllCompleted = teamVehicles.every(row => row.status === "Hoàn thành");
+      const embed = new EmbedBuilder()
+        .setTitle(`🚒 Chi tiết tiến độ kiểm tra Đội: ${teamCode}`)
+        .setColor(isAllCompleted ? 0x10b981 : 0xf59e0b)
+        .setDescription(`Tiến độ kiểm tra các phương tiện thuộc Đội **${teamCode}** hôm nay:`);
+
+      teamVehicles.forEach(row => {
+        const statusIcon = row.status === "Hoàn thành" ? "✅" : "⚠️";
+        const inspectorName = POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
+        const inspectorStr = row.lastInspector ? `\n• Cán bộ cuối: ${inspectorName}` : "";
+        const timeStr = row.lastTime ? `\n• Thời gian: ${row.lastTime}` : "";
+        let statsStr = "";
+        if ((row.fuel && row.fuel !== "--") || (row.water && row.water !== "--") || (row.foam && row.foam !== "--")) {
+          statsStr = `\n• Thông số: ⛽ ${row.fuel || "--"} | 💧 ${row.water || "--"} | ✨ ${row.foam || "--"}`;
+        }
+
+        embed.addFields({
+          name: `${statusIcon} ${row.name} (${row.vehicle})`,
+          value: `• Tiến độ: **${String(row.progress)}**\n• Trạng thái: **${row.status}**${statsStr}${inspectorStr}${timeStr}`,
+          inline: false
+        });
+      });
+
+      embed.setFooter({ text: "Hệ thống quản lý kiểm tra phương tiện" }).setTimestamp();
+      await message.reply({ embeds: [embed] });
+
+    } catch (error) {
+      console.error(error);
+      await message.reply(`❌ Lỗi kết nối API: ${error.message}`);
+    }
+    return;
+  }
+
   // 3. Lệnh !summary hoặc !baocao
   if (content === '!summary' || content === '!baocao') {
     if (GOOGLE_SCRIPT_API_URL === "YOUR_GOOGLE_SCRIPT_API_URL_HERE" || !GOOGLE_SCRIPT_API_URL) {
@@ -184,6 +252,144 @@ client.on('messageCreate', async (message) => {
       });
 
       embed.setFooter({ text: "Hệ thống quản lý kiểm tra phương tiện" }).setTimestamp();
+      await message.reply({ embeds: [embed] });
+
+    } catch (error) {
+      console.error(error);
+      await message.reply(`❌ Lỗi kết nối API: ${error.message}`);
+    }
+    return;
+  }
+
+  // 4. Lệnh !chuahoanthanh
+  if (content === '!chuahoanthanh') {
+    if (GOOGLE_SCRIPT_API_URL === "YOUR_GOOGLE_SCRIPT_API_URL_HERE" || !GOOGLE_SCRIPT_API_URL) {
+      await message.reply("⚠️ Bot chưa được cấu hình liên kết Google Apps Script API.");
+      return;
+    }
+
+    await message.channel.sendTyping();
+
+    try {
+      const response = await fetch(`${GOOGLE_SCRIPT_API_URL}?action=getDailySummary`);
+      const data = await response.json();
+
+      if (!data.success) {
+        await message.reply(`❌ Lỗi lấy dữ liệu: ${data.error || "Không tìm thấy dữ liệu"}`);
+        return;
+      }
+
+      const summary = data.summary || [];
+      const incompleteVehicles = summary.filter(row => row.status !== "Hoàn thành");
+
+      const embed = new EmbedBuilder()
+        .setTitle("⚠️ Thống kê các Đội chưa kiểm tra xong")
+        .setTimestamp()
+        .setFooter({ text: "Hệ thống quản lý kiểm tra phương tiện" });
+
+      if (incompleteVehicles.length === 0) {
+        embed.setColor(0x10b981)
+          .setDescription("🎉 Tuyệt vời! Tất cả các Đội và phương tiện đã hoàn thành kiểm tra trong ngày hôm nay.");
+      } else {
+        embed.setColor(0xef4444)
+          .setDescription("Danh sách các Đội và phương tiện vẫn chưa hoàn thành việc kiểm tra:");
+
+        // Nhóm theo đội
+        const teamsMap = {};
+        incompleteVehicles.forEach(row => {
+          const teamName = row.team || "Chưa rõ";
+          if (!teamsMap[teamName]) {
+            teamsMap[teamName] = [];
+          }
+          teamsMap[teamName].push(row);
+        });
+
+        Object.keys(teamsMap).forEach(team => {
+          let valueStr = "";
+          teamsMap[team].forEach(row => {
+            valueStr += `• **${row.name}** (${row.vehicle}) - Tiến độ: \`${row.progress}\`\n`;
+          });
+          embed.addFields({ name: `👥 Đội ${team}`, value: valueStr });
+        });
+      }
+
+      await message.reply({ embeds: [embed] });
+
+    } catch (error) {
+      console.error(error);
+      await message.reply(`❌ Lỗi kết nối API: ${error.message}`);
+    }
+    return;
+  }
+
+  // 5. Lệnh !hoanthanh
+  if (content === '!hoanthanh') {
+    if (GOOGLE_SCRIPT_API_URL === "YOUR_GOOGLE_SCRIPT_API_URL_HERE" || !GOOGLE_SCRIPT_API_URL) {
+      await message.reply("⚠️ Bot chưa được cấu hình liên kết Google Apps Script API.");
+      return;
+    }
+
+    await message.channel.sendTyping();
+
+    try {
+      const response = await fetch(`${GOOGLE_SCRIPT_API_URL}?action=getDailySummary`);
+      const data = await response.json();
+
+      if (!data.success) {
+        await message.reply(`❌ Lỗi lấy dữ liệu: ${data.error || "Không tìm thấy dữ liệu"}`);
+        return;
+      }
+
+      const summary = data.summary || [];
+      if (summary.length === 0) {
+        await message.reply("⚠️ Chưa có dữ liệu thống kê kiểm tra hôm nay.");
+        return;
+      }
+
+      // Nhóm tất cả xe theo đội
+      const teamsMap = {};
+      summary.forEach(row => {
+        const teamName = row.team || "Chưa rõ";
+        if (!teamsMap[teamName]) {
+          teamsMap[teamName] = [];
+        }
+        teamsMap[teamName].push(row);
+      });
+
+      // Lọc các đội đã hoàn thành tất cả xe
+      const completedTeams = [];
+      Object.keys(teamsMap).forEach(team => {
+        const allDone = teamsMap[team].every(row => row.status === "Hoàn thành");
+        if (allDone) {
+          completedTeams.push({
+            team: team,
+            vehicles: teamsMap[team]
+          });
+        }
+      });
+
+      const embed = new EmbedBuilder()
+        .setTitle("✅ Thống kê các Đội đã hoàn thành")
+        .setTimestamp()
+        .setFooter({ text: "Hệ thống quản lý kiểm tra phương tiện" });
+
+      if (completedTeams.length === 0) {
+        embed.setColor(0xf59e0b)
+          .setDescription("⚠️ Hôm nay chưa có Đội nào hoàn thành kiểm tra tất cả phương tiện thuộc quản lý.");
+      } else {
+        embed.setColor(0x10b981)
+          .setDescription("Danh sách các Đội đã hoàn thành kiểm tra 100% phương tiện:");
+
+        completedTeams.forEach(item => {
+          let valueStr = "";
+          item.vehicles.forEach(row => {
+            const inspectorName = POLICE_OFFICERS[row.lastInspector] || row.lastInspector || "Không rõ";
+            valueStr += `• **${row.name}** (${row.vehicle}) - Check bởi: ${inspectorName}\n`;
+          });
+          embed.addFields({ name: `👥 Đội ${item.team}`, value: valueStr });
+        });
+      }
+
       await message.reply({ embeds: [embed] });
 
     } catch (error) {
