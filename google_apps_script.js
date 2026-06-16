@@ -71,6 +71,14 @@ function initializeCatalogSheets() {
     photoSheet.appendRow(["BKS Xe", "Vị Trí", "Khoang", "Ảnh Mẫu Khoang"]);
     photoSheet.autoResizeColumns(1, 4);
   }
+  
+  // D. Tạo tab cán_bộ trống kèm header nếu chưa có
+  let officerSheet = getSheetByNameRobust(ss, "cán_bộ");
+  if (!officerSheet) {
+    officerSheet = ss.insertSheet("cán_bộ");
+    officerSheet.appendRow(["Số Hiệu CAND (6 chữ số)", "Họ Và Tên"]);
+    officerSheet.autoResizeColumns(1, 2);
+  }
 }
 
 // =========================================================================

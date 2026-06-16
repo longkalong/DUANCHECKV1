@@ -21,7 +21,7 @@ if (fs.existsSync(path.join(__dirname, '.env'))) {
 // CẤU HÌNH BOT DISCORD CỦA BẠN TẠI ĐÂY
 // =========================================================================
 const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
-const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbySieoTvQ00CG3K_Bt0a5vmic7Stm_hZOA-PfR9-2p998tqlxABnJJ_Y-MzpSjmjRr9/exec";
+const GOOGLE_SCRIPT_API_URL = "https://script.google.com/macros/s/AKfycbx0j1m2nL6UUgCOvAS91y4EPpK1Udso94WuraSOoIyTudnhlYvxr1RQ__1lJNkYcfWf/exec";
 
 // Danh sách cán bộ chiến sĩ Công an (Số hiệu CAND 6 chữ số) - Sẽ được tải động từ Google Sheets
 let POLICE_OFFICERS = {
